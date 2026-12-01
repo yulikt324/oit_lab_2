@@ -1,0 +1,216 @@
+/* ==========================================================================
+   1. ЗМІННІ :root ДЛЯ ОПТИМІЗАЦІЇ КОЛЬОРІВ ТА ШРИФТІВ
+   ========================================================================== */
+:root {
+    --primary-color: #2b2b2b;    /* Основний темний колір тексту */
+    --accent-color: #bfa37a;     /* Золотистий/бежевий акцент із Figma Arusa */
+    --bg-light: #f9f9f9;         /* Світлий фон для секцій */
+    --bg-card: #ffffff;          /* Білий фон для карток */
+    --font-main: 'Roboto', sans-serif;
+    --border-radius: 8px;        /* Скруглення кутів */
+}
+
+/* Базові стилі сторінки */
+body {
+    font-family: var(--font-main);
+    color: var(--primary-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: #ffffff;
+}
+
+/* ==========================================================================
+   2. ФОРМАТУВАННЯ ПОСИЛАНЬ ТА ЗАГОЛОВКІВ
+   ========================================================================== */
+h1, h2, h3 {
+    margin-top: 0;
+    font-weight: 700;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease; /* Плавна зміна кольору */
+}
+
+/* Псевдоклас :hover — зміна кольору посилання при наведенні мишки */
+a:hover {
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   3. СТИЛІЗАЦІЯ БЛОКІВ ТА СЕКЦІЙ (РОЗМІРИ ТА ФОН)
+   ========================================================================== */
+
+/* Шапка сайту */
+header {
+    background-color: var(--bg-card);
+    padding: 1.5rem 10%; /* Відносні одиниці для вирівнювання контенту */
+    border-bottom: 1px solid #eaeaea;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 2rem; /* Відстань між пунктами меню */
+}
+
+/* Головний баннер (id="home") */
+#home {
+    background-color: var(--bg-light);
+    padding: 5rem 10%;
+    text-align: center;
+}
+
+#home h1 {
+    font-size: 2.5rem; /* Відносний розмір шрифту */
+    margin-bottom: 1rem;
+}
+
+/* Каталог товарів — Картковий дизайн */
+#shop {
+    padding: 4rem 10%;
+}
+
+/* Контейнер для карток товарів */
+.product-card {
+    background-color: var(--bg-card);
+    border: 1px solid #eaeaea;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    max-width: 350px; /* Обмеження максимальної ширини картки */
+}
+
+.product-card img {
+    max-width: 100%; /* Картинка автоматично підлаштовується під розмір картки */
+    height: auto;
+    border-radius: calc(var(--border-radius) - 2px);
+}
+
+/* Кнопки сайту */
+button {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-main);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Псевдоклас :hover для кнопок */
+button:hover {
+    background-color: var(--accent-color);
+}
+
+/* ==========================================================================
+   4. СТИЛІЗАЦІЯ БЛОКУ НОВИН ТА СТАТЕЙ (#blog)
+   ========================================================================== */
+#blog {
+    padding: 4rem 10%;
+    background-color: #ffffff;
+}
+
+.post {
+    background-color: var(--bg-light);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--accent-color); /* Красива акцентна смужка зліва */
+}
+
+.post time {
+    font-size: 0.9rem;
+    color: #777777;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   5. ФОРМАТУВАННЯ ФОРМ ТА ОПИТУВАЛЬНИКА
+   ========================================================================== */
+form {
+    background-color: var(--bg-light);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    max-width: 500px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    box-sizing: border-box; /* Щоб внутрішні відступи не розривали ширину полів */
+    font-family: var(--font-main);
+}
+
+/* Фокус на полях введення — псевдокласс :focus */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: #ffffff;
+}
+
+fieldset {
+    border: 1px solid #eaeaea;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin: 1.5rem 0;
+}
+
+/* ==========================================================================
+   6. СТИЛІЗАЦІЯ ФОРМ АВТОРИЗАЦІЇ ТА РЕЄСТРАЦІЇ (#auth)
+   ========================================================================== */
+#auth {
+    padding: 4rem 10%;
+    background-color: var(--bg-light);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem; /* Відступ між формою входу та формою реєстрації */
+}
+
+#auth form {
+    background-color: var(--bg-card); /* Білі форми на сірому фоні секції */
+    border: 1px solid #eaeaea;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Легка тінь для об'єму */
+}
+
+/* Кнопка очищення даних (reset) — зробимо її сірою */
+button[type="reset"] {
+    background-color: #e0e0e0;
+    color: var(--primary-color);
+    margin-left: 0.5rem;
+}
+
+button[type="reset"]:hover {
+    background-color: #d0d0d0;
+}
+
+/* Допоміжний текст підказок у формах */
+small {
+    display: block;
+    margin-top: 0.5rem;
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+/* Підвал сайту */
+footer {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+

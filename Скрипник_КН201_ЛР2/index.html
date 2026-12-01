@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arusa - Інтернет-магазин меблів</title>
+    <!-- Підключаємо шрифти Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Підключаємо наш файл стилів усередині head -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 1. ШАПКА САЙТУ (Те, що на самому верху макета) -->
+    <header>
+        <div class="logo">Arusa Studio</div>
+        
+        <nav>
+            <ul>
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#shop">Магазин</a></li>
+                <li><a href="#blog">Блог</a></li>
+                <li><a href="#quiz">Анкета покупця</a></li>
+                <li><a href="#auth">Кабінет</a></li>
+            </ul>
+        </nav>
+
+        <!-- Обов'язкове поле пошуку за завданням -->
+        <div class="search-box">
+            <form action="/search" method="get">
+                <input type="search" placeholder="Пошук меблів або декору..." required>
+                <button type="submit">Знайти</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. ГОЛОВНИЙ БАНЕР (Великий перший блок з текстом і кнопкою) -->
+        <section id="home">
+            <h1>Seamless interiors with natural elements</h1>
+            <p>Creating perfect spaces and inspiring layout ideas.</p>
+            <button type="button">Get Template</button>
+        </section>
+
+        <!-- 3. КАТАЛОГ — КАРТКОВИЙ ДИЗАЙН (Блок з картками меблів) -->
+        <section id="shop">
+            <h2>Популярні товари (Shop)</h2>
+            
+            <!-- Картка 1 -->
+            <article class="product-card">
+                <img src="images/chair.jpg" alt="Дерев'яний стілець Arusa">
+                <h3>Дерев'яний стілець</h3>
+                <p>Елегантний стілець з натурального дерева для вітальні.</p>
+                <span>Ціна: 2 400 грн</span>
+                <button type="button">Купити</button>
+            </article>
+
+            <!-- Картка 2 -->
+            <article class="product-card">
+                <img src="images/table.jpg" alt="Обідній стіл з дуба">
+                <h3>Обідній стіл</h3>
+                <p>Великий родинний стіл у мінімалістичному стилі.</p>
+                <span>Ціна: 8 500 грн</span>
+                <button type="button">Купити</button>
+            </article>
+        </section>
+
+        <!-- 4. БЛОК СТАТЕЙ / НОВИН (Текстовий блок) -->
+        <section id="blog">
+            <h2>Блог та поради з інтер'єру</h2>
+            
+            <article class="post">
+                <h3>Як правильно поєднувати природні елементи в дизайні</h3>
+                <p>Опубліковано: <time datetime="2026-10-06">6 жовтня 2026</time></p>
+                <p>Використання дерева, каменю та великої кількості рослин допомагає створити затишок у будь-якій квартирі...</p>
+            </article>
+        </section>
+
+        <!-- 5. ОПИТУВАЛЬНИК ПОКУПЦЯ (Форма-анкета) -->
+        <section id="quiz">
+            <h2>Анкета: Підберіть ідеальний інтер'єр</h2>
+            <form action="#" method="post">
+                <label for="user-login">Ваш нікнейм:</label>
+                <input type="text" id="user-login" required placeholder="Введіть логін"><br><br>
+
+                <label for="user-email">Електронна пошта:</label>
+                <input type="email" id="user-email" required placeholder="your@email.com"><br><br>
+
+                <label for="user-style">Який стиль інтер'єру вам подобається?</label>
+                <select id="user-style">
+                    <option value="minimalism" selected>Мінімалізм (за замовчуванням)</option>
+                    <option value="scandi">Скандинавський</option>
+                    <option value="loft">Лофт</option>
+                </select><br><br>
+
+                <fieldset>
+                    <legend>Які меблі ви шукаєте?</legend>
+                    <input type="checkbox" id="furniture1" name="search-type" value="chair">
+                    <控label for="furniture1">Стільці та крісла</label><br>
+                    <input type="checkbox" id="furniture2" name="search-type" value="table">
+                    <label for="furniture2">Столи</label>
+                </fieldset><br>
+
+                <fieldset>
+                    <legend>Бажаний матеріал:</legend>
+                    <input type="radio" id="mat1" name="material" value="wood">
+                    <label for="mat1">Натуральне дерево</label><br>
+                    <input type="radio" id="mat2" name="material" value="metal">
+                    <label for="mat2">Метал та скло</label>
+                </fieldset><br>
+
+                <label for="user-comment">Додаткові побажання:</label><br>
+                <textarea id="user-comment" rows="4" placeholder="Напишіть сюди ваші вимоги..."></textarea><br><br>
+
+                <button type="submit">Надіслати анкету</button>
+                <button type="reset">Очистити форму</button>
+            </form>
+        </section>
+
+        <!-- 6. ВХІД ТА РЕЄСТРАЦІЯ (Обов'язкові форми з ТЗ) -->
+        <section id="auth">
+            <h2>Вхід у кабінет покупця</h2>
+            <form action="#" method="post">
+                <input type="email" required placeholder="Електронна пошта"><br><br>
+                <input type="password" required placeholder="Введіть пароль"><br><br>
+                <button type="submit">Увійти</button>
+            </form>
+
+            <h2>Реєстрація нового користувача</h2>
+            <form action="#" method="post">
+                <input type="email" required placeholder="Введіть ваш Email"><br><br>
+                <input type="password" required placeholder="Придумайте пароль"><br><br>
+                <input type="password" required placeholder="Повторіть пароль"><br><br>
+                <button type="submit">Зареєструватися</button>
+                <button type="reset">Очистити</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- 7. ПІДВАЛ САЙТУ (Самий низ сторінки) -->
+    <footer>
+        <p>&copy; 2026 Arusa Studio. Всі права захищені. Навігація вгору &and; та вниз &or;</p>
+    </footer>
+
+</body>
+</html>
